@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inicio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Bienvenido</h2>
+
+    <p id="user"></p>
+
+    <button onclick="logout()">Cerrar sesión</button>
+</div>
+
+<script>
+fetch("http://localhost:3000/auth/me")
+.then(res => res.json())
+.then(data => {
+    user.innerText = "Hola " + data.nombre;
+});
+
+function logout() {
+    fetch("http://localhost:3000/auth/logout", {
+        method: "POST"
+    })
+    .then(() => {
+        window.location.href = "login.html";
+    });
+}
+</script>
+
+</body>
+</html>
